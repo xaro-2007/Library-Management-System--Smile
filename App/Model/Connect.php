@@ -20,7 +20,7 @@ if ($conn->connect_error) {
 // Hỗ trợ tiếng Việt
 $conn->set_charset("utf8mb4");
 
-// Thông báo kết nối thành công
-echo "Kết nối database thành công!";
+// Thông báo kết nối thành công (tắt echo để không lỗi header khi include)
+// echo "Kết nối database thành công!";
 
 ?>
