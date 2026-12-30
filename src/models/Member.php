@@ -69,4 +69,16 @@ class Member
         $stmt->execute();
         return $stmt->affected_rows === 1;
     }
+        // Hàm tìm tài khoản theo tên đăng nhập hoặc email.
+    public function findByLogin(string $login): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT u.userID, u.userName, u.fullName, u.roleID, u.password, u.status, r.roleName
+            FROM `User` u JOIN `Role` r ON r.roleID = u.roleID
+            WHERE u.userName = ? OR u.email = ? LIMIT 1'
+        );
+        $stmt->bind_param('ss', $login, $login);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
+    }
 }
