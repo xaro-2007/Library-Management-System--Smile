@@ -47,4 +47,26 @@ class Member
             throw $e;
         }
     }
+
+    /** Dùng cho trang đăng ký: kiểm tra trùng tên đăng nhập hoặc email */
+    public function usernameOrEmailExists(string $username, string $email): bool
+    {
+        $stmt = $this->db->prepare('SELECT 1 FROM `User` WHERE userName = ? OR email = ? LIMIT 1');
+        $stmt->bind_param('ss', $username, $email);
+        $stmt->execute();
+        return (bool) $stmt->get_result()->fetch_row();
+    }
+
+    /** Dùng cho trang đăng ký: lưu tài khoản mới với vai trò member */
+    public function register(string $username, string $fullname, string $email, string $password): bool
+    {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $this->db->prepare(
+            "INSERT INTO `User` (userName, fullName, roleID, email, password)
+            SELECT ?, ?, roleID, ?, ? FROM `Role` WHERE roleName = 'member'"
+        );
+        $stmt->bind_param('ssss', $username, $fullname, $email, $hash);
+        $stmt->execute();
+        return $stmt->affected_rows === 1;
+    }
 }
