@@ -71,5 +71,33 @@ class Book
         return $row ?: null;
     }
 
+    // 4. Thêm đầu sách mới vào bảng `book`
+    public function create(array $data): int
+    {
+        // Tự động gán trạng thái theo số lượng tồn kho
+        $status = $data['quantity'] > 0 ? 'active' : 'out_of_stock';
+
+        $stmt = $this->db->prepare(
+            'INSERT INTO book (bookName, categoryID, authorName, publicationDate, publishingHouse, price, quantity, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        // 'sisssdis': string, int, string, string, string, double, int, string
+        $stmt->bind_param(
+            'sisssdis',
+            $data['bookName'],
+            $data['categoryID'],
+            $data['authorName'],
+            $data['publicationDate'],
+            $data['publishingHouse'],
+            $data['price'],
+            $data['quantity'],
+            $status
+        );
+        $stmt->execute();
+
+        // Trả về ID vừa tự tăng trong MySQL
+        return (int) $this->db->insert_id;
+    }
+
 
 }
