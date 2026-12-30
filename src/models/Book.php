@@ -99,5 +99,31 @@ class Book
         return (int) $this->db->insert_id;
     }
 
+    // 5. Cập nhật thông tin đầu sách theo bookID
+    public function update(int $bookID, array $data): bool
+    {
+        $status = $data['quantity'] > 0 ? 'active' : 'out_of_stock';
+
+        $stmt = $this->db->prepare(
+            'UPDATE book
+             SET bookName = ?, categoryID = ?, authorName = ?, publicationDate = ?, publishingHouse = ?, price = ?, quantity = ?, status = ?
+             WHERE bookID = ?'
+        );
+        $stmt->bind_param(
+            'sisssdisi',
+            $data['bookName'],
+            $data['categoryID'],
+            $data['authorName'],
+            $data['publicationDate'],
+            $data['publishingHouse'],
+            $data['price'],
+            $data['quantity'],
+            $status,
+            $bookID
+        );
+
+        return $stmt->execute();
+    }
+
 
 }
