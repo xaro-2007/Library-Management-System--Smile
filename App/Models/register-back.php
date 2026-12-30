@@ -1,7 +1,7 @@
 <?php
 session_start();
 error_reporting(E_ALL ^ E_DEPRECATED);
-require_once '../../../App/Model/Connect.php';
+require_once __DIR__ . '/Connect.php';
 
 if (isset($_POST['submit'])) {
     $fullname = trim($_POST['fullname']);
