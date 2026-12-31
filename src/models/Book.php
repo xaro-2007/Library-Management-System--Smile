@@ -125,5 +125,12 @@ class Book
         return $stmt->execute();
     }
 
+    // 6. Xóa đầu sách theo bookID
+    public function delete(int $bookID): bool
+    {
+        $stmt = $this->db->prepare('DELETE FROM book WHERE bookID = ?');
+        $stmt->bind_param('i', $bookID);
 
+        return $stmt->execute();
+    }
 }
