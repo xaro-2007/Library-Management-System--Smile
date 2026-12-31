@@ -16,6 +16,7 @@ CREATE TABLE User (
     email       VARCHAR(150) NOT NULL UNIQUE,
     password    VARCHAR(255) NOT NULL,
     phoneNumber VARCHAR(20)  UNIQUE,
+    address     VARCHAR(255),
     status      ENUM('active','locked') NOT NULL DEFAULT 'active',
     FOREIGN KEY (roleID) REFERENCES Role(roleID)
         ON UPDATE CASCADE ON DELETE RESTRICT
